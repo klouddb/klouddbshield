@@ -1,0 +1,44 @@
+[postgres]
+host = "127.0.0.1"
+port = "5434"
+user = "postgres"
+password = "postgres"
+dbname = "pgaudit_test"
+maxIdleConn = 2
+maxOpenConn = 5
+
+[collector]
+schedule = "*/2 * * * *"
+scan_commands = "all"
+
+[pgaudit]
+enabled = true
+analyze_dbname = "pgaudit_test"
+allow_pg19 = false
+privileged_users = [
+    "shield_admin"
+]
+privileged_roles = [
+    "shield_privileged",
+    "shield_developer_role"
+]
+pgaudit_analyze_path = ""
+sync_batch_size = 500
+sync_interval = "30s"
+
+[backup_compliance]
+enabled = true
+allowed_start = "13:00"
+allowed_end = "18:00"
+timezone = "Asia/Kolkata"
+
+[app]
+hostname = "LAPTOP-F3DNR67K"
+
+[mainserver]
+enabled = true
+url = "https://localhost:8081"
+token = "c629feb430b9ed8f58484a27105b3c878859e52ceb8dd0695dc460c45aecb0f3"
+tls_ca_file = "C:/Users/Hp/Desktop/akshitkshieldapptestversion/test-tls/test-ca.crt"
+push_interval = "30s"
+offline_threshold_sec = 90

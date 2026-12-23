@@ -4,6 +4,8 @@ import (
 	"context"
 	"time"
 
+	"github.com/klouddb/klouddbshield/pkg/pgaudit"
+	pgauditdaily "github.com/klouddb/klouddbshield/pkg/pgaudit/daily"
 	"github.com/klouddb/klouddbshield/pkg/postgresdb"
 	"github.com/klouddb/klouddbshield/pkg/reportstore"
 	"github.com/klouddb/klouddbshield/pkg/repository/rows"
@@ -70,6 +72,26 @@ type Repository interface {
 	ListCollectorActivity(ctx context.Context, nodeID string, limit int) ([]CollectorActivityRow, error)
 	ListCollectorLogs(ctx context.Context, nodeID string, limit int) ([]CollectorLogRow, error)
 
+	PersistPgauditEventsBatch(ctx context.Context, events []pgaudit.PgauditEvent) error
+	PersistPgauditIngest(ctx context.Context, events []pgaudit.PgauditEvent, state reportstore.PgauditSyncStateRow) error
+	PersistPgauditDailyRollups(ctx context.Context, host string, rollups pgauditdaily.DailyRollups, events []pgaudit.PgauditEvent, state reportstore.PgauditSyncStateRow) error
+	QueryPgauditDailyReport(ctx context.Context, filter reportstore.PgauditDailyReportFilter) (*reportstore.PgauditDailyReport, error)
+	GetPgauditSettings(ctx context.Context) (reportstore.PgauditSettings, error)
+	PutPgauditSettings(ctx context.Context, settings reportstore.PgauditSettings) error
+	PutPgauditDailyApproval(ctx context.Context, row reportstore.PgauditDailyApprovalRow) error
+	ResolveDailyApprovalTarget(ctx context.Context, host, summaryDate string) (string, error)
+	GetPgauditSyncState(ctx context.Context, targetID string) (*reportstore.PgauditSyncStateRow, error)
+	GetPIIReportJSON(ctx context.Context, targetID string) ([]byte, error)
+	UpsertPgauditSyncState(ctx context.Context, state reportstore.PgauditSyncStateRow) error
+	GetPgauditApproval(ctx context.Context, eventID string) (*reportstore.PgauditApprovalRow, error)
+	UpsertPgauditApproval(ctx context.Context, approval reportstore.PgauditApprovalRow) error
+	CountPgauditEvents(ctx context.Context) (int, error)
+	ListPgauditEvents(ctx context.Context, filter reportstore.PgauditEventFilter) ([]reportstore.PgauditEventListRow, error)
+	CountPgauditEventsFiltered(ctx context.Context, filter reportstore.PgauditEventFilter) (int, error)
+	GetPgauditEventByEventID(ctx context.Context, eventID string) (*reportstore.PgauditEventListRow, error)
+	ListPgauditSyncStates(ctx context.Context) ([]reportstore.PgauditSyncStateRow, error)
+	CountPgauditEventCategories(ctx context.Context, host, fromDate, toDate string) (reportstore.PgauditCategoryCounts, error)
+	PgauditConfigured(ctx context.Context) (bool, error)
 	ListLogParserInactiveUsers(ctx context.Context) ([]reportstore.LogParserInactiveUserState, error)
 	ListLogParserClientIPs(ctx context.Context) ([]reportstore.LogParserClientIPState, error)
 	ListLogParserUnusedHBALines(ctx context.Context) ([]reportstore.LogParserUnusedHBAState, error)

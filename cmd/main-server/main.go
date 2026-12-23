@@ -19,6 +19,7 @@ import (
 	"github.com/rs/zerolog/log"
 
 	dashboardsvc "github.com/klouddb/klouddbshield/pkg/dashboard/service"
+	"github.com/klouddb/klouddbshield/pkg/debug/pprofx"
 	mainserversvc "github.com/klouddb/klouddbshield/pkg/mainserver/service"
 	"github.com/klouddb/klouddbshield/pkg/repository"
 )
@@ -35,7 +36,13 @@ func main() {
 	postgresURL := flag.String("postgres-url", "", "PostgreSQL connection URL (overridden by DATABASE_URL, MAIN_SERVER_DATABASE_URL, or server-node.yaml postgres_url)")
 	tlsCert := flag.String("tls-cert", "", "TLS certificate file (defaults to /etc/klouddbshield/certs/server.crt when present)")
 	tlsKey := flag.String("tls-key", "", "TLS private key file (defaults to /etc/klouddbshield/certs/server.key when present)")
+	pprofAddr := flag.String("pprof-addr", "", "Optional pprof listen address (e.g. 127.0.0.1:6060) for report API profiling")
 	flag.Parse()
+
+	if err := pprofx.Start(strings.TrimSpace(*pprofAddr)); err != nil {
+		fmt.Println("pprof setup failed:", err)
+		return
+	}
 
 	log.Logger = log.Output(zerolog.ConsoleWriter{Out: os.Stdout, TimeFormat: time.RFC3339})
 	// log.Info().Str("addr", *addr).Str("dist", *dist).Msg("starting server")
@@ -149,6 +156,18 @@ func main() {
 	r.HandleFunc("/api/backup-compliance/policy", app.backupCompliancePolicyGetHandler).Methods(http.MethodGet)
 	r.HandleFunc("/api/backup-compliance/policy", app.backupCompliancePolicyPutHandler).Methods(http.MethodPut)
 
+	r.HandleFunc("/api/pgaudit/settings", app.pgauditSettingsGetHandler).Methods(http.MethodGet)
+	r.HandleFunc("/api/pgaudit/settings", app.pgauditSettingsPutHandler).Methods(http.MethodPut)
+	r.HandleFunc("/api/pgaudit/summary", app.pgauditSummaryHandler).Methods(http.MethodGet)
+	r.HandleFunc("/api/pgaudit/report", app.pgauditReportHandler).Methods(http.MethodGet)
+	r.HandleFunc("/api/pgaudit/daily-approvals", app.pgauditDailyApprovalPutHandler).Methods(http.MethodPut)
+	r.HandleFunc("/api/pgaudit/drill-down", app.pgauditDrillDownHandler).Methods(http.MethodGet)
+	r.HandleFunc("/api/pgaudit/readiness", app.pgauditReadinessHandler).Methods(http.MethodGet)
+	r.HandleFunc("/api/pgaudit/privileged-activity", app.pgauditPrivilegedActivityHandler).Methods(http.MethodGet)
+	r.HandleFunc("/api/pgaudit/role-changes", app.pgauditRoleChangesHandler).Methods(http.MethodGet)
+	r.HandleFunc("/api/pgaudit/schema-changes", app.pgauditSchemaChangesHandler).Methods(http.MethodGet)
+	r.HandleFunc("/api/pgaudit/approvals/{eventId}", app.pgauditApprovalPutHandler).Methods(http.MethodPut)
+
 	r.HandleFunc("/ws", app.WebSocketHandler).Methods(http.MethodGet)
 
 	r.HandleFunc("/api/collector/register", app.requireCollectorToken(app.collectorRegisterHandler)).Methods(http.MethodPost)
@@ -159,6 +178,9 @@ func main() {
 	r.HandleFunc("/api/collector/data", app.requireCollectorToken(app.clientDataPostHandler)).Methods(http.MethodPost)
 	r.HandleFunc("/api/collector/pii", app.requireCollectorToken(app.piiDataPostHandler)).Methods(http.MethodPost)
 	r.HandleFunc("/api/collector/backup-compliance", app.requireCollectorToken(app.backupComplianceDataPostHandler)).Methods(http.MethodPost)
+	r.HandleFunc("/api/collector/pgaudit", app.requireCollectorToken(app.pgauditDataPostHandler)).Methods(http.MethodPost)
+	r.HandleFunc("/api/collector/pgaudit/sync-state", app.requireCollectorToken(app.pgauditSyncStateHandler)).Methods(http.MethodGet)
+	r.HandleFunc("/api/collector/pii-inventory", app.requireCollectorToken(app.collectorPiiInventoryHandler)).Methods(http.MethodGet)
 	r.HandleFunc("/api/collector/nodes", app.collectorNodesHandler).Methods(http.MethodGet)
 	r.HandleFunc("/api/collector/nodes/{id}", app.collectorNodeHandler).Methods(http.MethodGet)
 	r.HandleFunc("/api/collector/nodes/{id}/runs", app.collectorNodeRunsHandler).Methods(http.MethodGet)
