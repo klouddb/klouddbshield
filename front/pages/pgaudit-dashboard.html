@@ -1,0 +1,104 @@
+<section id="page-pgaudit-dashboard" class="page">
+  <header class="pgaudit-page-header">
+    <div class="pgaudit-page-header__text">
+      <h1>PgAudit Dashboard</h1>
+      <p class="subtitle" id="pgaudit-timezone-subtitle">Daily summaries on main-server · full SQL stays on the database host · times in IST</p>
+    </div>
+  </header>
+
+  <div class="pgaudit-toolbar">
+    <label class="pgaudit-toolbar-field pgaudit-toolbar-host">
+      <span>Host</span>
+      <input type="text" id="pgaudit-host-filter" placeholder="All hosts" autocomplete="off" />
+    </label>
+    <label class="pgaudit-toolbar-field pgaudit-toolbar-timezone">
+      <span>Timezone</span>
+      <select id="pgaudit-timezone" aria-label="Report timezone"></select>
+    </label>
+    <div class="pgaudit-toolbar-field pgaudit-toolbar-range">
+      <span id="pgaudit-range-label">Date range (IST)</span>
+      <div class="pgaudit-date-range" role="group" aria-label="Date range">
+        <div id="pgaudit-from-picker"></div>
+        <span class="pgaudit-date-sep" aria-hidden="true">→</span>
+        <div id="pgaudit-to-picker"></div>
+      </div>
+    </div>
+    <div class="pgaudit-toolbar-actions">
+      <button type="button" class="btn btn-primary" id="pgaudit-host-apply">Apply range</button>
+    </div>
+  </div>
+  <p class="pgaudit-range-caption" id="pgaudit-range-caption"></p>
+
+  <nav class="pgaudit-tabs" id="pgaudit-tabs" aria-label="PgAudit views">
+    <button type="button" class="pgaudit-tab active" data-tab="readiness" id="pgaudit-tab-readiness">Readiness</button>
+    <button type="button" class="pgaudit-tab" data-tab="privileged-activity" id="pgaudit-tab-privileged">Privileged Activity</button>
+    <button type="button" class="pgaudit-tab" data-tab="role-changes" id="pgaudit-tab-role-changes">Role Changes</button>
+    <button type="button" class="pgaudit-tab" data-tab="schema-changes" id="pgaudit-tab-schema-changes">Schema Changes</button>
+    <button type="button" class="pgaudit-tab" data-tab="pii-access" id="pgaudit-tab-pii-access">PII Access</button>
+  </nav>
+
+  <div class="pgaudit-tab-panel active" id="pgaudit-panel-readiness" data-panel="readiness">
+    <div class="stats pgaudit-stats" id="pgaudit-summary-stats">
+      <div class="stat-card pgaudit-stat-card pgaudit-stat-card--total">
+        <div class="stat-label">Total events</div>
+        <div class="stat-value" id="pgaudit-stat-total">—</div>
+      </div>
+      <div class="stat-card pgaudit-stat-card pgaudit-stat-card--privileged">
+        <div class="stat-label">Privileged</div>
+        <div class="stat-value" id="pgaudit-stat-privileged">—</div>
+      </div>
+      <div class="stat-card pgaudit-stat-card pgaudit-stat-card--role">
+        <div class="stat-label">Role changes</div>
+        <div class="stat-value" id="pgaudit-stat-role">—</div>
+      </div>
+      <div class="stat-card pgaudit-stat-card pgaudit-stat-card--schema">
+        <div class="stat-label">Schema changes</div>
+        <div class="stat-value" id="pgaudit-stat-schema">—</div>
+      </div>
+      <div class="stat-card pgaudit-stat-card pgaudit-stat-card--pii">
+        <div class="stat-label">PII access</div>
+        <div class="stat-value" id="pgaudit-stat-pii">—</div>
+      </div>
+    </div>
+    <div class="panel pgaudit-readiness-panel">
+      <div class="panel-header">
+        <span>Collection readiness</span>
+        <span class="pgaudit-panel-chip">Telemetry health</span>
+      </div>
+      <div class="pgaudit-readiness-body">
+        <p class="pgaudit-note" id="pgaudit-readiness-note"></p>
+        <div class="pgaudit-readiness-table-wrap">
+          <table class="pgaudit-readiness-table">
+            <thead>
+              <tr>
+                <th>Host</th>
+                <th>Status</th>
+                <th>Collector sync</th>
+                <th>Last sync</th>
+                <th>Last event</th>
+                <th>Analyzer lag</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody id="pgaudit-readiness-tbody">
+              <tr><td colspan="7" class="pgaudit-empty">Loading readiness…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pgaudit-tab-panel" id="pgaudit-panel-privileged-activity" data-panel="privileged-activity">
+    <div id="pgaudit-report-privileged-activity"></div>
+  </div>
+  <div class="pgaudit-tab-panel" id="pgaudit-panel-role-changes" data-panel="role-changes">
+    <div id="pgaudit-report-role-changes"></div>
+  </div>
+  <div class="pgaudit-tab-panel" id="pgaudit-panel-schema-changes" data-panel="schema-changes">
+    <div id="pgaudit-report-schema-changes"></div>
+  </div>
+  <div class="pgaudit-tab-panel" id="pgaudit-panel-pii-access" data-panel="pii-access">
+    <div id="pgaudit-report-pii-access"></div>
+  </div>
+</section>

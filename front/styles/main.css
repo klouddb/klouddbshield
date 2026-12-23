@@ -6270,6 +6270,849 @@
       }
     }
 
+    /* PgAudit dashboard — polished console UI (frontend only) */
+    #page-pgaudit-dashboard .pgaudit-page-header {
+      margin-bottom: 4px;
+    }
+    #page-pgaudit-dashboard .pgaudit-page-header h1 {
+      margin-bottom: 6px;
+    }
+    #page-pgaudit-dashboard .pgaudit-page-header .subtitle {
+      margin-bottom: 18px;
+      max-width: 52rem;
+      line-height: 1.45;
+    }
+
+    #page-pgaudit-dashboard .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 8px;
+      padding: 16px 18px;
+      background: var(--kloud-purple-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: visible;
+      position: relative;
+      z-index: 5;
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0;
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-field > span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-host {
+      flex: 1 1 200px;
+      min-width: 180px;
+      max-width: 280px;
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-host input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-host input:focus {
+      outline: none;
+      border-color: var(--kloud-blue);
+      box-shadow: 0 0 0 3px var(--kloud-blue-soft);
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-timezone {
+      flex: 0 1 220px;
+      min-width: 180px;
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-timezone select {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-timezone select:focus {
+      outline: none;
+      border-color: var(--kloud-blue);
+      box-shadow: 0 0 0 3px var(--kloud-blue-soft);
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-range {
+      flex: 0 1 auto;
+    }
+    #page-pgaudit-dashboard .pgaudit-date-range {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #page-pgaudit-dashboard .pgaudit-date-sep {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    #page-pgaudit-dashboard .pgaudit-date-dd {
+      position: relative;
+    }
+    #page-pgaudit-dashboard .pgaudit-date-dd__btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 188px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    #page-pgaudit-dashboard .pgaudit-date-dd.is-open .pgaudit-date-dd__btn,
+    #page-pgaudit-dashboard .pgaudit-date-dd__btn:hover,
+    #page-pgaudit-dashboard .pgaudit-date-dd__btn:focus {
+      outline: none;
+      border-color: var(--kloud-blue);
+      box-shadow: 0 0 0 3px var(--kloud-blue-soft);
+    }
+    #page-pgaudit-dashboard .pgaudit-date-dd__label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-date-dd__value {
+      flex: 1 1 auto;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    #page-pgaudit-dashboard .pgaudit-date-dd__chevron {
+      width: 8px;
+      height: 8px;
+      border-right: 1.5px solid var(--muted);
+      border-bottom: 1.5px solid var(--muted);
+      transform: rotate(45deg) translateY(-2px);
+    }
+    #page-pgaudit-dashboard .pgaudit-date-dd.is-open .pgaudit-date-dd__chevron {
+      transform: rotate(225deg) translateY(-1px);
+    }
+    #page-pgaudit-dashboard .pgaudit-date-dd__panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 80;
+      width: 276px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-nav {
+      display: grid;
+      grid-template-columns: 1fr 88px;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-select {
+      height: 34px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--kloud-purple-deep);
+      color: var(--text);
+      font-size: 13px;
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-week,
+    #page-pgaudit-dashboard .pgaudit-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-week {
+      margin-bottom: 4px;
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-week span {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-pad {
+      height: 32px;
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-day {
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-day:hover:not(:disabled) {
+      background: rgba(85, 163, 215, 0.12);
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-day.is-today {
+      box-shadow: inset 0 0 0 1px rgba(85, 163, 215, 0.45);
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-day.is-selected {
+      background: var(--kloud-blue);
+      color: #fff;
+      font-weight: 600;
+    }
+    #page-pgaudit-dashboard .pgaudit-cal-day:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-actions {
+      display: flex;
+      align-items: flex-end;
+    }
+    #page-pgaudit-dashboard .pgaudit-toolbar-actions .btn {
+      height: 40px;
+      padding: 0 18px;
+    }
+    #page-pgaudit-dashboard .pgaudit-range-caption {
+      margin: 0 0 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-section-title {
+      margin: 20px 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    #page-pgaudit-dashboard .pgaudit-section-hint {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 0 12px;
+    }
+    #page-pgaudit-dashboard .pgaudit-drill-query {
+      white-space: pre-wrap;
+      font-size: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--kloud-purple-deep);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    #page-pgaudit-dashboard .pgaudit-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 20px;
+      padding: 4px;
+      background: var(--kloud-purple-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    #page-pgaudit-dashboard .pgaudit-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    #page-pgaudit-dashboard .pgaudit-tab:hover {
+      color: var(--text-bright);
+      background: rgba(85, 163, 215, 0.08);
+    }
+    #page-pgaudit-dashboard .pgaudit-tab.active {
+      background: var(--kloud-blue);
+      color: #fff;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    }
+    #page-pgaudit-dashboard .pgaudit-tab-panel {
+      display: none;
+      animation: pgauditFadeIn 0.2s ease;
+    }
+    #page-pgaudit-dashboard .pgaudit-tab-panel.active {
+      display: block;
+    }
+    @keyframes pgauditFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #page-pgaudit-dashboard .pgaudit-stats {
+      margin-bottom: 20px;
+    }
+    #page-pgaudit-dashboard .pgaudit-stat-card {
+      position: relative;
+      overflow: hidden;
+      transition: border-top-color 0.15s ease, transform 0.15s ease;
+    }
+    #page-pgaudit-dashboard .pgaudit-stat-card:hover {
+      transform: translateY(-1px);
+    }
+    #page-pgaudit-dashboard .pgaudit-stat-card--total { border-top-color: var(--kloud-blue); }
+    #page-pgaudit-dashboard .pgaudit-stat-card--privileged { border-top-color: var(--warning); }
+    #page-pgaudit-dashboard .pgaudit-stat-card--role { border-top-color: var(--kloud-green); }
+    #page-pgaudit-dashboard .pgaudit-stat-card--schema { border-top-color: #7c8cff; }
+    #page-pgaudit-dashboard .pgaudit-stat-card--pii { border-top-color: #e07a5f; }
+    #page-pgaudit-dashboard .pgaudit-stat-card .stat-value {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    #page-pgaudit-dashboard .pgaudit-readiness-panel .panel-header {
+      gap: 12px;
+    }
+    #page-pgaudit-dashboard .pgaudit-panel-chip {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--kloud-blue);
+      background: var(--kloud-blue-soft);
+      border: 1px solid rgba(85, 163, 215, 0.25);
+      border-radius: 999px;
+      padding: 3px 10px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    #page-pgaudit-dashboard .pgaudit-readiness-body {
+      padding: 16px 18px 18px;
+    }
+    #page-pgaudit-dashboard .pgaudit-note {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 16px;
+      max-width: 58rem;
+    }
+    #page-pgaudit-dashboard .pgaudit-readiness-table-wrap,
+    #page-pgaudit-dashboard .pgaudit-report-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--kloud-purple-deep);
+    }
+    #page-pgaudit-dashboard .pgaudit-report-table,
+    #page-pgaudit-dashboard .pgaudit-readiness-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    #page-pgaudit-dashboard .pgaudit-report-table th,
+    #page-pgaudit-dashboard .pgaudit-readiness-table th {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: rgba(43, 35, 56, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    #page-pgaudit-dashboard .pgaudit-report-table td,
+    #page-pgaudit-dashboard .pgaudit-readiness-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(66, 74, 95, 0.55);
+      vertical-align: middle;
+    }
+    #page-pgaudit-dashboard .pgaudit-report-table tbody tr:hover td,
+    #page-pgaudit-dashboard .pgaudit-readiness-table tbody tr:hover td {
+      background: rgba(85, 163, 215, 0.06);
+    }
+    #page-pgaudit-dashboard .pgaudit-report-table tbody tr:last-child td,
+    #page-pgaudit-dashboard .pgaudit-readiness-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    #page-pgaudit-dashboard .pgaudit-empty {
+      color: var(--muted);
+      padding: 28px 14px !important;
+      text-align: center;
+      font-size: 13px;
+    }
+    #page-pgaudit-dashboard .pgaudit-col-time {
+      white-space: nowrap;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    #page-pgaudit-dashboard .pgaudit-col-user {
+      font-weight: 500;
+      color: var(--text-bright);
+    }
+    #page-pgaudit-dashboard .pgaudit-col-object {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-action-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: lowercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(85, 163, 215, 0.12);
+      color: var(--kloud-blue);
+      border: 1px solid rgba(85, 163, 215, 0.22);
+      white-space: nowrap;
+    }
+    #page-pgaudit-dashboard .pgaudit-detail-cap {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 0 10px;
+    }
+    #page-pgaudit-dashboard .pgaudit-detail-table-wrap {
+      max-height: min(60vh, 520px);
+      overflow: auto;
+    }
+    #page-pgaudit-dashboard .table-pagination {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(0, 0, 0, 0.14);
+    }
+    #page-pgaudit-dashboard .pgaudit-detail-pagination,
+    #page-pgaudit-dashboard .pgaudit-report-pagination {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      margin-top: 0;
+    }
+    #page-pgaudit-dashboard .table-pagination__info {
+      flex: 0 0 auto;
+    }
+    #page-pgaudit-dashboard .table-pagination__controls {
+      width: 100%;
+      justify-content: space-between;
+      gap: 16px;
+      row-gap: 10px;
+    }
+    #page-pgaudit-dashboard .table-pagination__sizes {
+      flex: 0 0 auto;
+      flex-shrink: 0;
+      padding-right: 14px;
+      margin-right: 2px;
+      border-right: 1px solid var(--border);
+    }
+    #page-pgaudit-dashboard .table-pagination__size,
+    #page-pgaudit-dashboard .table-pagination__btn {
+      flex-shrink: 0;
+    }
+    #page-pgaudit-dashboard .table-pagination__nav {
+      flex: 1 1 auto;
+      min-width: 0;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+    @media (max-width: 900px) {
+      #page-pgaudit-dashboard .table-pagination__controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      #page-pgaudit-dashboard .table-pagination__sizes {
+        padding-right: 0;
+        margin-right: 0;
+        border-right: none;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      #page-pgaudit-dashboard .table-pagination__nav {
+        justify-content: flex-start;
+      }
+    }
+    #page-pgaudit-dashboard .pgaudit-statement {
+      min-width: 12rem;
+      max-width: min(48vw, 42rem);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      vertical-align: top;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-detail-table .pgaudit-statement {
+      max-width: min(56vw, 48rem);
+    }
+    #page-pgaudit-dashboard .pgaudit-readiness-msg {
+      color: var(--muted);
+      font-size: 12px;
+      max-width: 280px;
+    }
+
+    #page-pgaudit-dashboard .pgaudit-report-panel {
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    #page-pgaudit-dashboard .pgaudit-report-hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(43, 35, 56, 0.95) 0%, rgba(36, 26, 48, 0.72) 100%);
+    }
+    #page-pgaudit-dashboard .pgaudit-report-kicker {
+      margin: 0 0 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--kloud-blue);
+    }
+    #page-pgaudit-dashboard .pgaudit-report-hero h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--text-bright);
+    }
+    #page-pgaudit-dashboard .pgaudit-report-hero__copy p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-report-hero__metric {
+      flex: 0 0 auto;
+      text-align: right;
+    }
+    #page-pgaudit-dashboard .pgaudit-report-hero__value {
+      display: block;
+      font-size: 36px;
+      font-weight: 650;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-bright);
+    }
+    #page-pgaudit-dashboard .pgaudit-report-hero__label {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--kloud-purple-deep);
+      overflow: hidden;
+    }
+    #page-pgaudit-dashboard .pgaudit-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px 12px;
+    }
+    #page-pgaudit-dashboard .pgaudit-card-head h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    #page-pgaudit-dashboard .pgaudit-card-head p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-table-wrap {
+      overflow-x: auto;
+    }
+    #page-pgaudit-dashboard .pgaudit-empty-state {
+      padding: 36px 24px;
+      text-align: center;
+    }
+    #page-pgaudit-dashboard .pgaudit-empty-state strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--text-bright);
+    }
+    #page-pgaudit-dashboard .pgaudit-empty-state p {
+      margin: 0 auto;
+      max-width: 36rem;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-day-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    #page-pgaudit-dashboard .pgaudit-day-cell strong {
+      font-weight: 600;
+      color: var(--text-bright);
+    }
+    #page-pgaudit-dashboard .pgaudit-day-cell span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-col-num,
+    #page-pgaudit-dashboard .pgaudit-day-count {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    #page-pgaudit-dashboard .pgaudit-link-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--kloud-blue);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #page-pgaudit-dashboard .pgaudit-link-btn:hover {
+      text-decoration: underline;
+    }
+    #page-pgaudit-dashboard .pgaudit-action-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      padding: 0 18px 18px;
+    }
+    #page-pgaudit-dashboard .pgaudit-action-tile {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    #page-pgaudit-dashboard .pgaudit-action-tile__meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    #page-pgaudit-dashboard .pgaudit-action-tile__name {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-bright);
+    }
+    #page-pgaudit-dashboard .pgaudit-action-tile__count {
+      font-size: 20px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    #page-pgaudit-dashboard .pgaudit-action-tile__bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    #page-pgaudit-dashboard .pgaudit-action-tile__bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--kloud-blue);
+    }
+    @media (max-width: 720px) {
+      #page-pgaudit-dashboard .pgaudit-report-hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      #page-pgaudit-dashboard .pgaudit-report-hero__metric {
+        text-align: left;
+      }
+    }
+    #page-pgaudit-dashboard .pgaudit-report-filters {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(43, 35, 56, 0.9) 0%, rgba(36, 26, 48, 0.55) 100%);
+    }
+    #page-pgaudit-dashboard .pgaudit-filters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+    @media (max-width: 1100px) {
+      #page-pgaudit-dashboard .pgaudit-filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      #page-pgaudit-dashboard .pgaudit-filters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    #page-pgaudit-dashboard .pgaudit-report-filters label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-report-filters label span {
+      display: block;
+    }
+    #page-pgaudit-dashboard .pgaudit-report-filters input {
+      width: 100%;
+      min-width: 0;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--kloud-purple-deep);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    #page-pgaudit-dashboard .pgaudit-report-filters input:focus {
+      outline: none;
+      border-color: var(--kloud-blue);
+      box-shadow: 0 0 0 3px var(--kloud-blue-soft);
+    }
+    #page-pgaudit-dashboard .pgaudit-filter-search {
+      grid-column: span 2;
+    }
+    @media (max-width: 640px) {
+      #page-pgaudit-dashboard .pgaudit-filter-search {
+        grid-column: span 1;
+      }
+    }
+    #page-pgaudit-dashboard .pgaudit-filter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    #page-pgaudit-dashboard .pgaudit-filter-actions .btn {
+      height: 36px;
+      padding: 0 16px;
+      font-size: 13px;
+    }
+    #page-pgaudit-dashboard .pgaudit-report-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    #page-pgaudit-dashboard .pgaudit-report-hint {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    #page-pgaudit-dashboard .pgaudit-report-table-wrap {
+      border: none;
+      border-radius: 0;
+      max-height: min(62vh, 720px);
+    }
+
+    #page-pgaudit-dashboard .pgaudit-approval-cell {
+      min-width: 168px;
+    }
+    #page-pgaudit-dashboard .pgaudit-approval-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #page-pgaudit-dashboard .pgaudit-approval-display {
+      margin: 0;
+    }
+    #page-pgaudit-dashboard .pgaudit-approval-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    #page-pgaudit-dashboard .pgaudit-approval-select {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 30px;
+      font-size: 12px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    #page-pgaudit-dashboard .pgaudit-approval-save {
+      flex: 0 0 auto;
+      height: 30px;
+      font-size: 12px;
+      padding: 0 10px;
+      white-space: nowrap;
+    }
+    #page-pgaudit-dashboard .pgaudit-approval-save:disabled,
+    #page-pgaudit-dashboard .pgaudit-approval-select:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #page-pgaudit-dashboard .pgaudit-approval-error {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--danger);
+    }
+    #page-pgaudit-dashboard .pgaudit-approval-none {
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+    }
+
+    @media (max-width: 900px) {
+      #page-pgaudit-dashboard .pgaudit-tabs {
+        display: flex;
+        width: 100%;
+      }
+      #page-pgaudit-dashboard .pgaudit-tab {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+    }
     /* Fleet Reports — unified dashboard + tab bar */
     #page-fleet-reports .fleet-reports-hero {
       margin-bottom: 20px;

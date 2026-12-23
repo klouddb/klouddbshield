@@ -178,7 +178,7 @@ func EnsureScanResultsSchema(ctx context.Context, db *sql.DB) error {
 			return err
 		}
 	}
-	return nil
+	return EnsurePgauditSchema(ctx, db)
 }
 
 // PostgresFromTarget builds postgres config from scan target fields.

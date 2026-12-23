@@ -56,8 +56,10 @@ type Config struct {
 	PiiScannerConfig *piiscanner.Config `toml:"-"`
 
 	BackupCompliance BackupComplianceInput `toml:"backup_compliance"`
+	Pgaudit          PgauditInput          `toml:"pgaudit"`
 
 	OutputType           string `toml:"outputType"`
+	PprofAddr            string `toml:"-"` // --pprof-addr (net/http/pprof for soak / quarterly tests)
 	CreatePostgresConfig bool   `toml:"-"`
 	ConfigAudit          bool   `toml:"-"`
 	SSLCheck             bool   `toml:"-"`
@@ -385,6 +387,9 @@ func NewConfig() (*Config, error) {
 	var config string
 	flag.StringVar(&config, "config", "/etc/klouddbshield", "Config file path")
 
+	var pprofAddr string
+	flag.StringVar(&pprofAddr, "pprof-addr", "", "Optional pprof listen address (e.g. 127.0.0.1:6060) for CPU/heap profiling during PgAudit soak tests")
+
 	var transactionWraparound bool
 	flag.BoolVar(&transactionWraparound, "transaction-wraparound", transactionWraparound, "Generate transaction wraparound report")
 
@@ -437,10 +442,14 @@ func NewConfig() (*Config, error) {
 		}
 
 		c.RunCrons = true
+
+		c.PprofAddr = strings.TrimSpace(pprofAddr)
+
 		c.LogToFile = true
 		if logToFileSet {
 			c.LogToFile = logToFile
 		}
+
 		return c, nil
 	}
 
@@ -450,6 +459,7 @@ func NewConfig() (*Config, error) {
 			return nil, err
 		}
 		c.CheckMainServer = true
+		c.PprofAddr = strings.TrimSpace(pprofAddr)
 		return c, nil
 	}
 
@@ -919,6 +929,7 @@ func NewConfig() (*Config, error) {
 		return nil, err
 	}
 
+	c.PprofAddr = strings.TrimSpace(pprofAddr)
 	return c, nil
 }
 

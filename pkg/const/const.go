@@ -177,6 +177,7 @@ const (
 	RootCMD_GucDrift              = "guc_drift"
 	RootCMD_BackupAuditTool       = "backup_audit_tool"
 	RootCMD_BackupCompliance      = "backup_compliance"
+	RootCMD_PgAudit               = "pgaudit"
 	// LogParserCMD_MismatchIPs         = "mismatch_ips"
 	LogParserCMD_UniqueIPs           = "unique_ip"
 	LogParserCMD_InactiveUser        = "inactive_users"
