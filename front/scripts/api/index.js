@@ -9,5 +9,6 @@ export * as overviewApi from './services/overview.js';
 export * as runsApi from './services/runs.js';
 export * as collectorsApi from './services/collectors.js';
 export * as userReportsApi from './services/user-reports.js';
+export * as pgauditApi from './services/pgaudit.js';
 export * as policiesApi from './services/policies.js';
 export * from './mappers.js';

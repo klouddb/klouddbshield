@@ -532,6 +532,10 @@ let policiesChromeInited = false;
           },
         });
       }
+      if (pageId === 'pgaudit-dashboard' && pageId !== prevPageId) {
+        const { initPgauditDashboardPage } = await import('../pages/pgaudit-dashboard.js');
+        void initPgauditDashboardPage();
+      }
       if (pageId === 'policies') {
         ensurePoliciesChromeInit();
         const { initPoliciesPage } = await import('../pages/policies-page.js');

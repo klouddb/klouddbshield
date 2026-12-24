@@ -48,6 +48,7 @@ function pageWindow(current, totalPages, maxButtons = 7) {
  *   pageSizes?: number[],
  *   onPage: (page: number) => void,
  *   onPageSize?: (size: number) => void,
+ *   maxButtons?: number,
  * }} opts
  */
 export function mountTablePagination(container, opts) {
@@ -62,6 +63,7 @@ export function mountTablePagination(container, opts) {
     pageSizes = [15, 25, 50],
     onPage,
     onPageSize,
+    maxButtons = 7,
   } = opts;
 
   if (total <= 0) {
@@ -76,7 +78,7 @@ export function mountTablePagination(container, opts) {
       ? 'No rows'
       : `Showing <strong>${start}–${end}</strong> of <strong>${total}</strong>`;
 
-  const pages = pageWindow(page, totalPages);
+  const pages = pageWindow(page, totalPages, maxButtons);
   const pageBtns = pages
     .map(
       (p) =>

@@ -116,6 +116,117 @@ func schemaStatements() []string {
 			FOREIGN KEY(node_id) REFERENCES collector_status(node_id) ON DELETE CASCADE
 		)`,
 		`CREATE INDEX IF NOT EXISTS idx_collector_logs_node_created ON collector_logs(node_id, created_at DESC)`,
+		`CREATE TABLE IF NOT EXISTS pgaudit_events (
+			id TEXT PRIMARY KEY,
+			event_id TEXT NOT NULL UNIQUE,
+			target_id TEXT NOT NULL,
+			host TEXT NOT NULL DEFAULT '',
+			timestamp TEXT NOT NULL DEFAULT '',
+			user_name TEXT NOT NULL DEFAULT '',
+			application_name TEXT NOT NULL DEFAULT '',
+			database_name TEXT NOT NULL DEFAULT '',
+			database_unavailable INTEGER NOT NULL DEFAULT 0,
+			session_id TEXT NOT NULL DEFAULT '',
+			statement_id BIGINT NOT NULL DEFAULT 0,
+			substatement_id BIGINT NOT NULL DEFAULT 0,
+			log_time TEXT NOT NULL DEFAULT '',
+			session_line_num BIGINT NOT NULL DEFAULT 0,
+			action TEXT NOT NULL DEFAULT '',
+			object_type TEXT NOT NULL DEFAULT '',
+			object_name TEXT NOT NULL DEFAULT '',
+			statement TEXT NOT NULL DEFAULT '',
+			report_class TEXT NOT NULL DEFAULT '',
+			postgres_major INTEGER NOT NULL DEFAULT 0,
+			pgaudit_version TEXT NOT NULL DEFAULT '',
+			synced_at TEXT NOT NULL DEFAULT ''
+		)`,
+		`CREATE TABLE IF NOT EXISTS pgaudit_sync_state (
+			target_id TEXT PRIMARY KEY,
+			last_log_time TEXT NOT NULL DEFAULT '',
+			last_session_id TEXT NOT NULL DEFAULT '',
+			last_session_line_num BIGINT NOT NULL DEFAULT 0,
+			last_successful_collector_sync TEXT NOT NULL DEFAULT '',
+			last_collected_event_timestamp TEXT NOT NULL DEFAULT '',
+			collector_error_state TEXT NOT NULL DEFAULT '',
+			postgres_major INTEGER NOT NULL DEFAULT 0,
+			pgaudit_version TEXT NOT NULL DEFAULT '',
+			readiness_status TEXT NOT NULL DEFAULT ''
+		)`,
+		`CREATE TABLE IF NOT EXISTS pgaudit_approvals (
+			event_id TEXT PRIMARY KEY REFERENCES pgaudit_events(event_id),
+			status TEXT NOT NULL DEFAULT '',
+			ticket_id TEXT NOT NULL DEFAULT '',
+			notes TEXT NOT NULL DEFAULT '',
+			updated_at TEXT NOT NULL DEFAULT '',
+			updated_by TEXT NOT NULL DEFAULT ''
+		)`,
+		// Independent classification columns; report_class is retained for
+		// backward compatibility.
+		`ALTER TABLE pgaudit_events ADD COLUMN IF NOT EXISTS activity_class TEXT NOT NULL DEFAULT ''`,
+		`ALTER TABLE pgaudit_events ADD COLUMN IF NOT EXISTS is_privileged INTEGER NOT NULL DEFAULT 0`,
+		`ALTER TABLE pgaudit_events ADD COLUMN IF NOT EXISTS classifier_version INTEGER NOT NULL DEFAULT 0`,
+		`ALTER TABLE pgaudit_events ADD COLUMN IF NOT EXISTS is_pii_access INTEGER NOT NULL DEFAULT 0`,
+		`ALTER TABLE pgaudit_events ADD COLUMN IF NOT EXISTS pii_columns TEXT NOT NULL DEFAULT ''`,
+		`CREATE INDEX IF NOT EXISTS idx_pgaudit_events_activity ON pgaudit_events(activity_class)`,
+		`CREATE INDEX IF NOT EXISTS idx_pgaudit_events_privileged ON pgaudit_events(is_privileged)`,
+		`CREATE INDEX IF NOT EXISTS idx_pgaudit_events_classifier ON pgaudit_events(classifier_version)`,
+		`CREATE INDEX IF NOT EXISTS idx_pgaudit_events_timestamp ON pgaudit_events(timestamp)`,
+		`ALTER TABLE pgaudit_sync_state ADD COLUMN IF NOT EXISTS last_analyzed_log_time TEXT NOT NULL DEFAULT ''`,
+		`ALTER TABLE pgaudit_sync_state ADD COLUMN IF NOT EXISTS last_source_audit_timestamp TEXT NOT NULL DEFAULT ''`,
+		`CREATE TABLE IF NOT EXISTS pgaudit_daily_summaries (
+			target_id TEXT NOT NULL,
+			summary_date TEXT NOT NULL,
+			host TEXT NOT NULL DEFAULT '',
+			event_count INTEGER NOT NULL DEFAULT 0,
+			privileged_count INTEGER NOT NULL DEFAULT 0,
+			role_change_count INTEGER NOT NULL DEFAULT 0,
+			schema_change_count INTEGER NOT NULL DEFAULT 0,
+			pii_access_count INTEGER NOT NULL DEFAULT 0,
+			PRIMARY KEY (target_id, summary_date)
+		)`,
+		`ALTER TABLE pgaudit_daily_summaries ADD COLUMN IF NOT EXISTS pii_access_count INTEGER NOT NULL DEFAULT 0`,
+		`CREATE INDEX IF NOT EXISTS idx_pgaudit_daily_summaries_host ON pgaudit_daily_summaries(host)`,
+		`CREATE TABLE IF NOT EXISTS pgaudit_daily_action_counts (
+			target_id TEXT NOT NULL,
+			summary_date TEXT NOT NULL,
+			report_class TEXT NOT NULL,
+			action TEXT NOT NULL,
+			count INTEGER NOT NULL DEFAULT 0,
+			PRIMARY KEY (target_id, summary_date, report_class, action)
+		)`,
+		`CREATE TABLE IF NOT EXISTS pgaudit_daily_user_counts (
+			target_id TEXT NOT NULL,
+			summary_date TEXT NOT NULL,
+			report_class TEXT NOT NULL,
+			user_name TEXT NOT NULL,
+			action TEXT NOT NULL DEFAULT '',
+			count INTEGER NOT NULL DEFAULT 0,
+			PRIMARY KEY (target_id, summary_date, report_class, user_name, action)
+		)`,
+		`CREATE TABLE IF NOT EXISTS pgaudit_summary_batches (
+			target_id TEXT NOT NULL,
+			batch_end_log_time TEXT NOT NULL,
+			batch_end_session_id TEXT NOT NULL,
+			batch_end_session_line_num BIGINT NOT NULL,
+			applied_at TEXT NOT NULL,
+			PRIMARY KEY (target_id, batch_end_log_time, batch_end_session_id, batch_end_session_line_num)
+		)`,
+		`CREATE TABLE IF NOT EXISTS pgaudit_daily_approvals (
+			target_id TEXT NOT NULL,
+			summary_date TEXT NOT NULL,
+			report_class TEXT NOT NULL,
+			status TEXT NOT NULL DEFAULT '',
+			ticket_id TEXT NOT NULL DEFAULT '',
+			notes TEXT NOT NULL DEFAULT '',
+			updated_at TEXT NOT NULL DEFAULT '',
+			updated_by TEXT NOT NULL DEFAULT '',
+			PRIMARY KEY (target_id, summary_date, report_class)
+		)`,
+		`CREATE TABLE IF NOT EXISTS pgaudit_settings (
+			id TEXT PRIMARY KEY,
+			timezone TEXT NOT NULL DEFAULT '',
+			updated_at TEXT NOT NULL DEFAULT ''
+		)`,
 		`CREATE TABLE IF NOT EXISTS logparser_inactive_users (
 			target_id TEXT NOT NULL,
 			target_host TEXT NOT NULL DEFAULT '',

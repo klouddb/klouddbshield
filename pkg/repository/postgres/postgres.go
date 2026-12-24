@@ -10,6 +10,8 @@ import (
 
 	_ "github.com/lib/pq"
 
+	"github.com/klouddb/klouddbshield/pkg/pgaudit"
+	pgauditdaily "github.com/klouddb/klouddbshield/pkg/pgaudit/daily"
 	"github.com/klouddb/klouddbshield/pkg/postgresdb"
 	"github.com/klouddb/klouddbshield/pkg/reportstore"
 	reprows "github.com/klouddb/klouddbshield/pkg/repository/rows"
@@ -178,6 +180,97 @@ func (r *Repository) UpsertBackupCompliancePolicy(ctx context.Context, policy re
 
 func (r *Repository) GetBackupCompliancePolicy(ctx context.Context) (reportstore.BackupCompliancePolicyStored, string, error) {
 	return reportstore.GetBackupCompliancePolicy(ctx, r.db)
+}
+
+func (r *Repository) PersistPgauditEventsBatch(ctx context.Context, events []pgaudit.PgauditEvent) error {
+	return reportstore.PersistPgauditEventsBatchAtomic(ctx, r.db, events)
+}
+
+func (r *Repository) PersistPgauditIngest(ctx context.Context, events []pgaudit.PgauditEvent, state reportstore.PgauditSyncStateRow) error {
+	return reportstore.PersistPgauditIngestAtomic(ctx, r.db, events, state)
+}
+
+func (r *Repository) PersistPgauditDailyRollups(ctx context.Context, host string, rollups pgauditdaily.DailyRollups, events []pgaudit.PgauditEvent, state reportstore.PgauditSyncStateRow) error {
+	return reportstore.PersistPgauditDailyRollups(ctx, r.db, host, rollups, events, state)
+}
+
+func (r *Repository) QueryPgauditDailyReport(ctx context.Context, filter reportstore.PgauditDailyReportFilter) (*reportstore.PgauditDailyReport, error) {
+	return reportstore.QueryPgauditDailyReport(ctx, r.db, filter)
+}
+
+func (r *Repository) GetPgauditSettings(ctx context.Context) (reportstore.PgauditSettings, error) {
+	return reportstore.GetPgauditSettings(ctx, r.db)
+}
+
+func (r *Repository) PutPgauditSettings(ctx context.Context, settings reportstore.PgauditSettings) error {
+	return reportstore.PutPgauditSettings(ctx, r.db, settings)
+}
+
+func (r *Repository) PutPgauditDailyApproval(ctx context.Context, row reportstore.PgauditDailyApprovalRow) error {
+	return reportstore.PutPgauditDailyApproval(ctx, r.db, row)
+}
+
+func (r *Repository) ResolveDailyApprovalTarget(ctx context.Context, host, summaryDate string) (string, error) {
+	return reportstore.ResolveDailyApprovalTarget(ctx, r.db, host, summaryDate)
+}
+
+func (r *Repository) GetPgauditSyncState(ctx context.Context, targetID string) (*reportstore.PgauditSyncStateRow, error) {
+	return reportstore.GetPgauditSyncState(ctx, r.db, targetID)
+}
+
+func (r *Repository) UpsertPgauditSyncState(ctx context.Context, state reportstore.PgauditSyncStateRow) error {
+	return reportstore.UpsertPgauditSyncState(ctx, r.db, state)
+}
+
+func (r *Repository) GetPgauditApproval(ctx context.Context, eventID string) (*reportstore.PgauditApprovalRow, error) {
+	return reportstore.GetPgauditApproval(ctx, r.db, eventID)
+}
+
+func (r *Repository) UpsertPgauditApproval(ctx context.Context, approval reportstore.PgauditApprovalRow) error {
+	return reportstore.UpsertPgauditApproval(ctx, r.db, approval)
+}
+
+func (r *Repository) CountPgauditEvents(ctx context.Context) (int, error) {
+	return reportstore.CountPgauditEvents(ctx, r.db)
+}
+
+func (r *Repository) ListPgauditEvents(ctx context.Context, filter reportstore.PgauditEventFilter) ([]reportstore.PgauditEventListRow, error) {
+	return reportstore.ListPgauditEvents(ctx, r.db, filter)
+}
+
+func (r *Repository) CountPgauditEventsFiltered(ctx context.Context, filter reportstore.PgauditEventFilter) (int, error) {
+	return reportstore.CountPgauditEventsFiltered(ctx, r.db, filter)
+}
+
+func (r *Repository) GetPgauditEventByEventID(ctx context.Context, eventID string) (*reportstore.PgauditEventListRow, error) {
+	return reportstore.GetPgauditEventByEventID(ctx, r.db, eventID)
+}
+
+func (r *Repository) ListPgauditSyncStates(ctx context.Context) ([]reportstore.PgauditSyncStateRow, error) {
+	return reportstore.ListPgauditSyncStates(ctx, r.db)
+}
+
+func (r *Repository) CountPgauditEventCategories(ctx context.Context, host, fromDate, toDate string) (reportstore.PgauditCategoryCounts, error) {
+	return reportstore.CountPgauditEventCategories(ctx, r.db, host, fromDate, toDate)
+}
+
+func (r *Repository) PgauditConfigured(ctx context.Context) (bool, error) {
+	return reportstore.PgauditConfigured(ctx, r.db)
+}
+
+func (r *Repository) GetPIIReportJSON(ctx context.Context, targetID string) ([]byte, error) {
+	targetID = strings.TrimSpace(targetID)
+	if targetID == "" {
+		return nil, fmt.Errorf("target_id is required")
+	}
+	row, err := r.GetLatestRunWithPII(ctx, targetID)
+	if err != nil {
+		return nil, err
+	}
+	if row == nil || len(row.PiiReport) == 0 {
+		return nil, nil
+	}
+	return json.Marshal(row.PiiReport)
 }
 
 func (r *Repository) UpsertCollectorStatus(ctx context.Context, nodeID, hostname, ip string, ts time.Time, cronRunning bool, scheduledJobs int, lastError string) error {

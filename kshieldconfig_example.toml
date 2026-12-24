@@ -47,6 +47,31 @@
 # allowed_days = ["saturday", "sunday"]
 # timezone = "Asia/Kolkata"
 
+# -----------------------------------------------------------------------------
+# KloudDB Shield [pgaudit] — collector-side PgAudit sync settings
+# Keys match pkg/config/pgaudit.go (PgauditInput). KloudDB Shield does NOT install
+# or run pgaudit_analyze; operators must deploy that external Perl tool separately.
+#
+# External prerequisites (not configured by these keys):
+# - PostgreSQL pgAudit extension (shared_preload_libraries, pgaudit.log includes role, ddl, write)
+# - Persistent CSV logging (log_destination=csvlog, logging_collector=on) for analyzer ingestion
+# - External pgaudit_analyze (Perl + DBI + DBD::Pg) processing CSV logs into pgaudit.* tables
+# - [collector.logparser] CSV log paths readable by the analyzer deployment
+#
+# Cron wiring: include command name "pgaudit" in [[crons]] or use scan_commands "all"
+# with [pgaudit].enabled = true. Targets come from cron postgres entries, else [postgres].
+# Synced events are pushed to main-server via [mainserver] (POST /api/collector/pgaudit).
+#
+# [pgaudit]
+# enabled = true
+# analyze_dbname = "pgaudit_test"
+# allow_pg19 = false
+# privileged_users = ["postgres", "dba_admin"]
+# privileged_roles = []
+# pgaudit_analyze_path = ""
+# sync_batch_size = 500
+# sync_interval = "5m"
+
 # [app]
 # hostname = "postgreshost1"
 # debug = true

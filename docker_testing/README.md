@@ -18,6 +18,16 @@ This command will install `ciscollection` and `integrationtest`.
 
 The `integrationtest` command is used to run automated integration tests for the log parser. It includes a `generate-data` subcommand to generate data with PII information.
 
+#### 90-day PgAudit log seed (text logs for pgaudit_analyze)
+
+After `make install`, generate synthetic AUDIT lines (IST, one file per day):
+
+```sh
+integrationtest seed-pgaudit-90d-logs --log-dir /var/lib/postgresql/18/main/log
+```
+
+Optional: `--days 90` (default), `--per-day 100` (default). Then run **pgaudit_analyze** on that directory and **ciscollector** with `[pgaudit] enabled`.
+
 #### Steps to Generate Data:
 
 1. Run the `generate-data` command to create data for 10 different tables with PII information. Each table will have 1000 rows.

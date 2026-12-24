@@ -5,8 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 
-	// "net/http"
-	_ "net/http/pprof"
 	"os"
 	"strings"
 	"time"
@@ -22,6 +20,7 @@ import (
 	"github.com/klouddb/klouddbshield/model"
 	"github.com/klouddb/klouddbshield/pkg/config"
 	cons "github.com/klouddb/klouddbshield/pkg/const"
+	"github.com/klouddb/klouddbshield/pkg/debug/pprofx"
 	"github.com/klouddb/klouddbshield/pkg/logger"
 	"github.com/klouddb/klouddbshield/pkg/mainserverclient"
 	"github.com/klouddb/klouddbshield/postgres"
@@ -66,6 +65,10 @@ func init() {
 // Doc v2 §4 Cron + §5 Manual (no agent/node).
 func main() {
 	cnf := config.MustNewConfig()
+	if err := pprofx.Start(cnf.PprofAddr); err != nil {
+		fmt.Println("pprof setup failed:", err)
+		os.Exit(1)
+	}
 
 	if cnf.CheckMainServer {
 		os.Exit(runMainServerConnectionCheck(cnf))
